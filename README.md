@@ -1,2 +1,2 @@
 # cyber-security-portfolio
-Portfolio of audits, risk register and IaC security demos
+Transitioning to Cloud Security & GRC - Portfolio of audits, risk register and IaC security demos
