@@ -1,0 +1,72 @@
+Script started on 2026-01-21 20:04:33+00:00 [TERM="xterm-256color" TTY="/dev/pts/0" COLUMNS="105" LINES="29"]
+[?2004h]0;anurag@lab-admin: ~/network-inspection[01;32manurag@lab-admin[00m:[01;34m~/network-inspection[00m$ terraform -version[5Paws --version[1@curl[C[C[C[C[C[C[C[C[C[C[2Pjq[C[C[C[C[C[C[C[C[C[C[2@htop[C[C[C[C[C[C[C[C[C[C[1Pvim[C[C[C[C[C[C[C[C[C[Cgit[C[C[C[C[C[C[C[C[C[Cterraform -versionsudo apt install -y terraformupdate[Khttps://apt.releases.hashicorp.com $(lsb_release -cs) main" | sudo tee /etc/apt/sources.list.d/hashicorp.list[Asudo apt update[K
+[K[A[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[Chttps://apt.releases.hashicorp.com $(lsb_release -cs) main" | sudo tee /etc/apt/sources.list.d/hashicorp.list[Aecho "deb [signed-by=/usr/share/keyrings/hashicorp-archive-keyring.gpg] \[K[A]0;anurag@lab-admin: ~/network-inspection[01;32manurag@lab-admin[00m:[01;34m~/network-inspection[00m$ curl -fsSL https://apt.releases.hashicorp.com/gpg | sudo gpg --dearmor -o /usr/share/keyrings/hashicorp-archive-keyring.gpg[Aecho "deb [signed-by=/usr/share/keyrings/hashicorp-archive-keyring.gpg] \[K[A]0;anurag@lab-admin: ~/network-inspection[01;32manurag@lab-admin[00m:[01;34m~/network-inspection[00m$ https://apt.releases.hashicorp.com $(lsb_release -cs) main" | sudo tee /etc/apt/sources.list.d/hashicorp.list[Asudo apt update[K
+[K[A[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[Cinstall -y terraform[11Pterraform -version[5Pgit --versionvim[C[C[C[C[C[C[C[C[C[C[1@htop[C[C[C[C[C[C[C[C[C[C[2Pjq[C[C[C[C[C[C[C[C[C[C[2@curl[C[C[C[C[C[C[C[C[C[C[1Paws[C[C[C[C[C[C[C[C[C[Cterraform -version[K[7mip addr show[27mip addr show
+[?2004l1: lo: <LOOPBACK,UP,LOWER_UP> mtu 65536 qdisc noqueue state UNKNOWN group default qlen 1000
+    link/loopback 00:00:00:00:00:00 brd 00:00:00:00:00:00
+    inet 127.0.0.1/8 scope host lo
+       valid_lft forever preferred_lft forever
+    inet6 ::1/128 scope host noprefixroute 
+       valid_lft forever preferred_lft forever
+2: ens18: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1500 qdisc fq_codel state UP group default qlen 1000
+    link/ether bc:24:11:af:18:40 brd ff:ff:ff:ff:ff:ff
+    altname enp0s18
+    inet 192.168.0.102/24 brd 192.168.0.255 scope global ens18
+       valid_lft forever preferred_lft forever
+    inet6 fe80::be24:11ff:feaf:1840/64 scope link 
+       valid_lft forever preferred_lft forever
+[?2004h]0;anurag@lab-admin: ~/network-inspection[01;32manurag@lab-admin[00m:[01;34m~/network-inspection[00m$ [7mip -4 addr show[27mip -4 addr show
+[?2004l1: lo: <LOOPBACK,UP,LOWER_UP> mtu 65536 qdisc noqueue state UNKNOWN group default qlen 1000
+    inet 127.0.0.1/8 scope host lo
+       valid_lft forever preferred_lft forever
+2: ens18: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1500 qdisc fq_codel state UP group default qlen 1000
+    altname enp0s18
+    inet 192.168.0.102/24 brd 192.168.0.255 scope global ens18
+       valid_lft forever preferred_lft forever
+[?2004h]0;anurag@lab-admin: ~/network-inspection[01;32manurag@lab-admin[00m:[01;34m~/network-inspection[00m$ ip -4 addr show[1P[1@6
+[?2004l1: lo: <LOOPBACK,UP,LOWER_UP> mtu 65536 state UNKNOWN qlen 1000
+    inet6 ::1/128 scope host noprefixroute 
+       valid_lft forever preferred_lft forever
+2: ens18: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1500 state UP qlen 1000
+    inet6 fe80::be24:11ff:feaf:1840/64 scope link 
+       valid_lft forever preferred_lft forever
+[?2004h]0;anurag@lab-admin: ~/network-inspection[01;32manurag@lab-admin[00m:[01;34m~/network-inspection[00m$ [7mip route show[27mip route show
+[?2004ldefault via 192.168.0.1 dev ens18 proto static 
+192.168.0.0/24 dev ens18 proto kernel scope link src 192.168.0.102 
+[?2004h]0;anurag@lab-admin: ~/network-inspection[01;32manurag@lab-admin[00m:[01;34m~/network-inspection[00m$ [7mss -tuln[27mss -tuln
+[?2004lNetid    State      Recv-Q     Send-Q         Local Address:Port         Peer Address:Port    Process    
+udp      UNCONN     0          0                 127.0.0.54:53                0.0.0.0:*                  
+udp      UNCONN     0          0              127.0.0.53%lo:53                0.0.0.0:*                  
+tcp      LISTEN     0          4096                 0.0.0.0:22                0.0.0.0:*                  
+tcp      LISTEN     0          4096              127.0.0.54:53                0.0.0.0:*                  
+tcp      LISTEN     0          4096           127.0.0.53%lo:53                0.0.0.0:*                  
+tcp      LISTEN     0          4096                    [::]:22                   [::]:*                  
+[?2004h]0;anurag@lab-admin: ~/network-inspection[01;32manurag@lab-admin[00m:[01;34m~/network-inspection[00m$ ss -tulnp
+[?2004lNetid    State      Recv-Q     Send-Q         Local Address:Port         Peer Address:Port    Process    
+udp      UNCONN     0          0                 127.0.0.54:53                0.0.0.0:*                  
+udp      UNCONN     0          0              127.0.0.53%lo:53                0.0.0.0:*                  
+tcp      LISTEN     0          4096                 0.0.0.0:22                0.0.0.0:*                  
+tcp      LISTEN     0          4096              127.0.0.54:53                0.0.0.0:*                  
+tcp      LISTEN     0          4096           127.0.0.53%lo:53                0.0.0.0:*                  
+tcp      LISTEN     0          4096                    [::]:22                   [::]:*                  
+[?2004h]0;anurag@lab-admin: ~/network-inspection[01;32manurag@lab-admin[00m:[01;34m~/network-inspection[00m$ ss -tulnp[1Pnp[Clp
+[?2004lNetid    State      Recv-Q     Send-Q         Local Address:Port         Peer Address:Port    Process    
+udp      UNCONN     0          0                 127.0.0.54:53                0.0.0.0:*                  
+udp      UNCONN     0          0              127.0.0.53%lo:53                0.0.0.0:*                  
+tcp      LISTEN     0          4096                 0.0.0.0:22                0.0.0.0:*                  
+tcp      LISTEN     0          4096              127.0.0.54:53                0.0.0.0:*                  
+tcp      LISTEN     0          4096           127.0.0.53%lo:53                0.0.0.0:*                  
+tcp      LISTEN     0          4096                    [::]:22                   [::]:*                  
+[?2004h]0;anurag@lab-admin: ~/network-inspection[01;32manurag@lab-admin[00m:[01;34m~/network-inspection[00m$ ss -tunlp[C[Cs -tunlp[1@y[1P[1@u[1@d[1@p[1@ [1P[1P[1@o[1@ 
+[?2004l[sudo] password for anurag: 
+Netid      State       Recv-Q      Send-Q           Local Address:Port            Peer Address:Port      Process                                                                                                  
+udp        UNCONN      0           0                   127.0.0.54:53                   0.0.0.0:*          users:(("systemd-resolve",pid=473,fd=16))                                                               
+udp        UNCONN      0           0                127.0.0.53%lo:53                   0.0.0.0:*          users:(("systemd-resolve",pid=473,fd=14))                                                               
+tcp        LISTEN      0           4096                   0.0.0.0:22                   0.0.0.0:*          users:(("sshd",pid=718,fd=3),("systemd",pid=1,fd=92))                                                   
+tcp        LISTEN      0           4096                127.0.0.54:53                   0.0.0.0:*          users:(("systemd-resolve",pid=473,fd=17))                                                               
+tcp        LISTEN      0           4096             127.0.0.53%lo:53                   0.0.0.0:*          users:(("systemd-resolve",pid=473,fd=15))                                                               
+tcp        LISTEN      0           4096                      [::]:22                      [::]:*          users:(("sshd",pid=718,fd=4),("systemd",pid=1,fd=93))                                                   
+[?2004h]0;anurag@lab-admin: ~/network-inspection[01;32manurag@lab-admin[00m:[01;34m~/network-inspection[00m$ exit
+[?2004lexit
+
+Script done on 2026-01-21 20:06:24+00:00 [COMMAND_EXIT_CODE="0"]
